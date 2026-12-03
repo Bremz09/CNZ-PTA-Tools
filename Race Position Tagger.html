@@ -232,7 +232,7 @@
     .fit-status { min-height: 19px; margin-top: 10px; padding: 8px 10px; border-radius: 8px; background: #fff7ed; color: #b45309; font-size: 13px; }
     .fit-status.ok { background: #f0fdf4; color: #166534; }
     .position-analysis { margin-top: 22px; padding-top: 18px; border-top: 1px solid var(--line); }
-    .position-analysis > p { margin: -4px 0 18px; color: var(--muted); font-size: 13px; }
+    .position-analysis .analysis-block > p { margin: -4px 0 18px; color: var(--muted); font-size: 13px; }
     .analysis-block + .analysis-block { margin-top: 24px; }
     .analysis-block h3 { margin: 0 0 10px; font-size: 15px; }
     .analysis-empty { padding: 14px 0; color: var(--muted); font-size: 13px; }
@@ -281,6 +281,43 @@
     .gantt-playhead { position: absolute; z-index: 3; width: 2px; background: #17241e; outline: 1px solid rgba(255, 255, 255, .95); pointer-events: none; }
     .gantt-front-hatch { position: absolute; top: 0; height: 100%; background: repeating-linear-gradient(135deg, transparent 0 3px, rgba(17, 24, 20, .8) 3px 5px); pointer-events: none; }
 
+    .report-toolbar { display: flex; flex-wrap: wrap; align-items: end; gap: 8px; margin: 18px 0 8px; }
+    .report-toolbar .field { min-width: 220px; }
+    .report-help { color: var(--muted); font-size: 13px; }
+    .report-pages { overflow-x: auto; padding: 0 32px 0 180px; }
+    .report-page { position: relative; width: 210mm; min-height: 297mm; margin: 16px auto 28px; padding: 15mm; background: #fff; box-shadow: 0 2px 12px rgba(23, 41, 35, .12); }
+    .report-page-content { display: flow-root; }
+    .report-page-limit { position: absolute; top: 282mm; left: 0; right: 0; border-top: 2px dashed #c24132; color: #a33225; font-size: 12px; pointer-events: none; }
+    .report-page-limit[hidden] { display: block; visibility: hidden; }
+    .report-page-label { position: absolute; top: -18px; left: 0; margin: 0; color: var(--muted); font-size: 12px; }
+    .report-title { margin: 0 0 24px; font-size: 28px; overflow-wrap: anywhere; white-space: pre-wrap; }
+    .report-heading { margin: 0; font-size: 20px; overflow-wrap: anywhere; white-space: pre-wrap; }
+    .report-title:empty::before, .report-heading:empty::before, .report-text:empty::before { color: #8b9991; content: attr(data-placeholder); }
+    .report-title:focus, .report-heading:focus, .report-text:focus { outline: 2px solid var(--green); outline-offset: 4px; }
+    .report-block { position: relative; margin: 16px 0; }
+    .report-block-controls { position: absolute; z-index: 4; right: calc(100% + 8px); top: 0; display: flex; gap: 3px; white-space: nowrap; }
+    .report-block-controls .button { min-height: 28px; padding: 3px 8px; font-size: 12px; }
+    .report-text { min-height: 56px; line-height: 1.5; overflow-wrap: anywhere; white-space: pre-wrap; }
+    .report-graph h3 { margin: 0 0 10px; font-size: 16px; }
+    .report-graph .gantt-segment { cursor: default; }
+    .report-graph .knowledge-rider-details { margin: 0 0 10px 183px; color: var(--muted); font-size: 11px; }
+    .report-graph .quick-stats-empty { margin-bottom: 10px; }
+    .report-graph .table-wrap { max-height: none; overflow: visible; }
+    .report-graph th { position: static; }
+    .report-images { display: grid; gap: 12px; }
+    .report-images[data-count="1"] { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+    .report-images[data-count="2"] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .report-images[data-count="3"] { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .report-image-slot { position: relative; display: grid; place-items: center; height: 150px; overflow: hidden; border: 1px dashed #91a39a; border-radius: 4px; background: #e3ebe5; color: var(--muted); cursor: pointer; }
+    .report-images[data-count="1"] .report-image-slot { height: 210px; }
+    .report-images[data-count="2"] .report-image-slot { height: 180px; }
+    .report-image-slot:focus-within { outline: 2px solid var(--green); outline-offset: 2px; }
+    .report-image-slot img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; background: #fff; }
+    .report-image-slot img[hidden] { display: none; }
+    .report-image-caption { min-height: 22px; margin-top: 6px; overflow-wrap: anywhere; white-space: pre-wrap; font-size: 13px; }
+    .report-image-caption:empty::before { color: #8b9991; content: 'Add a caption'; }
+    .report-image-caption:focus { outline: 2px solid var(--green); outline-offset: 2px; }
+
     @media (max-width: 900px) {
       body { padding: 14px; }
       .work-area { grid-template-columns: minmax(0, 1fr) minmax(270px, 320px); gap: 14px; }
@@ -304,6 +341,32 @@
     @media (max-width: 420px) {
       .gantt-ticks span:nth-child(2), .gantt-ticks span:nth-child(4) { display: none; }
     }
+    .report-graph .bar-row { grid-template-columns: minmax(125px, 175px) minmax(40px, 1fr) 68px; }
+    .report-graph .bar-value { grid-column: auto; margin: 0; text-align: right; }
+    .report-graph .gantt-axis, .report-graph .gantt-row { grid-template-columns: minmax(125px, 175px) minmax(0, 1fr); }
+    .report-graph .subject-expert-graphs .gantt-axis, .report-graph .subject-expert-graphs .gantt-row { grid-template-columns: minmax(0, 1fr); }
+    @media print {
+      @page { size: A4; margin: 15mm; }
+      body { padding: 0; background: #fff; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+      body.report-printing .page-header, body.report-printing .tab-panel:not(#reportPanel),
+      body.report-printing .report-toolbar, body.report-printing .report-help,
+      body.report-printing #reportStatus, body.report-printing .report-block-controls,
+      body.report-printing .report-page-label, body.report-printing .report-page-limit { display: none !important; }
+      body.report-printing #reportPanel { display: block !important; }
+      body.report-printing .report-pages { overflow: visible; padding: 0; }
+      body.report-printing .report-page { width: auto; min-height: 0; margin: 0; padding: 0; box-shadow: none; }
+      body.report-printing .report-page + .report-page { break-before: page; }
+      body.report-printing .report-title:empty::before, body.report-printing .report-heading:empty::before, body.report-printing .report-text:empty::before { content: none; }
+      body.report-printing .report-title:focus, body.report-printing .report-heading:focus, body.report-printing .report-text:focus { outline: none; }
+      body.report-printing .report-image-slot { border: 0; background: transparent; }
+      body.report-printing .report-image-slot > span, body.report-printing .report-image-caption:empty::before { display: none; }
+      body.report-printing .report-image-caption:focus { outline: none; }
+      body.report-printing .rider-bars, body.report-printing .gantt-rider,
+      body.report-printing .subject-category-group, body.report-printing .knowledge-rider-strip { break-inside: avoid; }
+      body.report-printing .bar-row { grid-template-columns: minmax(125px, 175px) minmax(40px, 1fr) 68px; }
+      body.report-printing .bar-value { grid-column: auto; margin: 0; text-align: right; }
+      body.report-printing .gantt-axis, body.report-printing .gantt-row { grid-template-columns: minmax(125px, 175px) minmax(0, 1fr); }
+    }
   </style>
 </head>
 <body>
@@ -314,8 +377,9 @@
           <h1>Race Position Tagger</h1>
           <nav class="view-tabs" role="tablist" aria-label="Race position views">
             <button id="analyseTab" class="view-tab" type="button" role="tab" aria-selected="true" aria-controls="analysePanel" data-tab-target="analysePanel">Analyse</button>
-            <button id="subjectExpertTab" class="view-tab" type="button" role="tab" aria-selected="false" aria-controls="subjectExpertPanel" data-tab-target="subjectExpertPanel" tabindex="-1">Subject Expert</button>
-            <button id="knowledgeSeekerTab" class="view-tab" type="button" role="tab" aria-selected="false" aria-controls="knowledgeSeekerPanel" data-tab-target="knowledgeSeekerPanel" tabindex="-1">Knowledge Seeker</button>
+            <button id="subjectExpertTab" class="view-tab" type="button" role="tab" aria-selected="false" aria-controls="subjectExpertPanel" data-tab-target="subjectExpertPanel" tabindex="-1">Detail</button>
+            <button id="knowledgeSeekerTab" class="view-tab" type="button" role="tab" aria-selected="false" aria-controls="knowledgeSeekerPanel" data-tab-target="knowledgeSeekerPanel" tabindex="-1">Athlete</button>
+            <button id="reportTab" class="view-tab" type="button" role="tab" aria-selected="false" aria-controls="reportPanel" data-tab-target="reportPanel" tabindex="-1">Report</button>
           </nav>
         </div>
         <p>Tag a rider's position against the video playhead.</p>
@@ -327,6 +391,8 @@
         <button id="exportCsvBtn" class="button" type="button" disabled>Export CSV</button>
         <button id="loadVideoBtn" class="button" type="button">Load Video</button>
         <input id="videoInput" type="file" accept="video/*" hidden>
+        <button id="saveGraphsBtn" class="button" type="button">Save graphs</button>
+        <span id="saveGraphsStatus" class="status" role="status"></span>
       </div>
     </header>
 
@@ -432,7 +498,7 @@
       <div id="fitSyncTargets" class="fit-sync-targets" aria-label="FIT sync targets"></div>
       <div id="fitStatus" class="fit-status" role="status">Assign one or more FIT files to start syncing.</div>
       <h3 id="fitHeading">FIT Sync</h3>
-      <p>Choose FIT files and a shared metric, then left-drag to scrub video or right-drag to sync the selected files.</p>
+      <p>Choose FIT files and a shared metric, then left-drag to scrub video or right-drag to sync the selected files. Avg power in category uses the mean of recorded power samples in each tagged section for the selected FIT rider, including zeroes. Sections without samples are gaps, and the line is limited to the FIT recording.</p>
       <div class="fit-controls">
         <div class="field">
           <label for="fitInput">FIT files (.fit)</label>
@@ -454,38 +520,46 @@
       </div>
     </section>
     <section class="position-analysis" aria-labelledby="positionAnalysisHeading">
-      <h2 id="positionAnalysisHeading">Time in each position</h2>
-      <p>Each tag lasts until the next tag for that rider. A rider's final tag lasts to the end of the video.</p>
+      <h2 id="positionAnalysisHeading">Position throughout the race</h2>
       <div class="analysis-block">
-        <h3>Time by category</h3>
-        <div id="positionBarGraph"></div>
-        <section class="quick-stats" aria-labelledby="quickStatsHeading">
-          <h4 id="quickStatsHeading">Quick stats</h4>
-          <div class="quick-stats-controls">
-            <div class="field">
-              <label for="quickStatsRider1">Rider 1</label>
-              <select id="quickStatsRider1"></select>
-            </div>
-            <div class="field">
-              <label for="quickStatsRider2">Rider 2</label>
-              <select id="quickStatsRider2"></select>
-            </div>
-          </div>
-          <div id="quickStatsResults" aria-live="polite"></div>
-        </section>
-      </div>
-      <div class="analysis-block">
-        <h3>Position throughout the race</h3>
         <div id="positionGanttGraph"></div>
       </div>
     </section>
     </section>
     <section id="subjectExpertPanel" class="tab-panel" role="tabpanel" aria-labelledby="subjectExpertTab" hidden>
       <div id="subjectExpertLegend" aria-label="Position category colour key"></div>
-      <section class="position-analysis" aria-label="Subject Expert graphs">
+      <section class="position-analysis" aria-label="Detail graphs">
         <div class="analysis-block subject-expert-graphs">
           <h3>Time in each category</h3>
           <div id="subjectExpertBarGraph"></div>
+        </div>
+        <div class="analysis-block">
+          <h3>Time in each position by rider</h3>
+          <p>Each tag lasts until the next tag for that rider, or until their race ends.</p>
+          <div id="positionBarGraph"></div>
+          <section class="quick-stats" aria-labelledby="quickStatsHeading">
+            <h4 id="quickStatsHeading">Quick stats</h4>
+            <div class="quick-stats-controls">
+              <div class="field">
+                <label for="quickStatsRider1">Rider 1</label>
+                <select id="quickStatsRider1"></select>
+              </div>
+              <div class="field">
+                <label for="quickStatsRider2">Rider 2</label>
+                <select id="quickStatsRider2"></select>
+              </div>
+            </div>
+            <div id="quickStatsResults" aria-live="polite"></div>
+          </section>
+        </div>
+        <div class="analysis-block">
+          <h3>Mechanical work by category</h3>
+          <p>Work is calculated from synced FIT power in tagged sections. Each power reading is assumed constant until the next FIT record, including long gaps; missing-power intervals and time outside the FIT recording are excluded. Compare power-covered time with tagged time to see incomplete coverage. Average power is time-weighted and can differ from the FIT plot's sample mean. This is mechanical work, not calories burned.</p>
+          <div id="workByCategory"></div>
+        </div>
+        <div class="analysis-block">
+          <h3>Mechanical work by tagged section</h3>
+          <div id="workBySection"></div>
         </div>
         <div class="analysis-block subject-expert-graphs">
           <h3>Position throughout the race</h3>
@@ -493,7 +567,7 @@
             <div id="subjectExpertGanttGraph"></div>
             <div id="subjectExpertVideoSlot" class="subject-expert-video-wrap">
               <div id="subjectExpertVideoStage"></div>
-              <div class="subject-expert-video-controls" role="group" aria-label="Subject Expert video size">
+              <div class="subject-expert-video-controls" role="group" aria-label="Detail video size">
                 <button id="subjectExpertVideoSmaller" class="button" type="button" aria-label="Make video smaller" title="Make video smaller">-</button>
                 <button id="subjectExpertVideoLarger" class="button" type="button" aria-label="Make video larger" title="Make video larger">+</button>
               </div>
@@ -525,6 +599,48 @@
         <div id="knowledgePositionGraph"></div>
         <div id="knowledgeStripTooltip" class="knowledge-strip-tooltip" role="tooltip" hidden></div>
       </section>
+    </section>
+    <section id="reportPanel" class="tab-panel" role="tabpanel" aria-labelledby="reportTab" hidden>
+      <div class="report-toolbar">
+        <button id="addReportText" class="button" type="button">Add text</button>
+        <button id="addReportHeading" class="button" type="button">Add title</button>
+        <button id="addReportPage" class="button" type="button">Add page</button>
+        <button id="removeReportPage" class="button" type="button">Remove empty page</button>
+        <div class="field">
+          <label for="reportPageChoice">Add to page</label>
+          <select id="reportPageChoice"></select>
+        </div>
+        <div class="field">
+          <label for="reportGraphChoice">Graph or table</label>
+          <select id="reportGraphChoice">
+            <option value="positionBarGraph">Time by category (per rider)</option>
+            <option value="subjectExpertBarGraph">Time by category (comparison)</option>
+            <option value="positionGanttGraph">Position throughout the race</option>
+            <option value="knowledgePositionGraph">Athlete tab: time in each category</option>
+            <option value="quickStatsResults">Quick stats comparison</option>
+            <option value="workByCategory">Mechanical work by category</option>
+            <option value="workBySection">Mechanical work by tagged section</option>
+          </select>
+        </div>
+        <button id="addReportGraph" class="button" type="button">Add graph or table</button>
+        <button id="addAthleteGraph" class="button" type="button">Add Athlete graph</button>
+        <div class="field">
+          <label for="reportImageCount">Images in block</label>
+          <select id="reportImageCount">
+            <option value="1">1 image</option>
+            <option value="2">2 images</option>
+            <option value="3">3 images</option>
+          </select>
+        </div>
+        <button id="addReportImages" class="button" type="button">Add image block</button>
+        <button id="saveReport" class="button" type="button">Save editable report</button>
+        <button id="loadReport" class="button" type="button">Open editable report</button>
+        <input id="reportFileInput" type="file" accept=".json,application/json" hidden>
+        <button id="printReport" class="button button-primary" type="button">Download PDF</button>
+      </div>
+      <p class="report-help">Each white sheet is an A4 page. Add titles, text, graphs and image blocks to the selected page, and use the section buttons to rearrange them. Click an image slot to upload or replace an image (JPEG, PNG, GIF or WebP, up to 10 MB each). A red line warns when content exceeds a page; move sections or add a page. Print with A4, default margins and 100% scale, and check the preview. Graphs are snapshots. Save an editable report to reopen later; a PDF cannot be reopened for editing. Choose "Save as PDF" to share. Unsaved changes are lost on refresh.</p>
+      <p id="reportStatus" class="status" role="status"></p>
+      <div id="reportPages" class="report-pages" aria-label="Report editor"></div>
     </section>
   </main>
 
@@ -571,9 +687,19 @@
     const quickStatsRider1 = document.getElementById('quickStatsRider1');
     const quickStatsRider2 = document.getElementById('quickStatsRider2');
     const quickStatsResults = document.getElementById('quickStatsResults');
+    const workByCategory = document.getElementById('workByCategory');
+    const workBySection = document.getElementById('workBySection');
     const viewTabs = [...document.querySelectorAll('.view-tab')];
     const importCsvInput = document.getElementById('importCsvInput');
+    const reportPages = document.getElementById('reportPages');
+    const reportPageChoice = document.getElementById('reportPageChoice');
+    const reportFileInput = document.getElementById('reportFileInput');
+    const reportGraphChoice = document.getElementById('reportGraphChoice');
+    const reportStatus = document.getElementById('reportStatus');
     const fitStreams = [];
+    const averagePowerMetric = '__average_power_by_section__';
+    const fitPowerCache = new WeakMap();
+    const fitWorkCache = new WeakMap();
     const fitSyncStorageKey = 'race-position-tagger.fit-sync.v1';
     const riders = [];
     const tags = [];
@@ -602,6 +728,8 @@
     let dragLastX = 0;
     let fitDrawingData = null;
     let estimatedSamplingHz = null;
+    let lastWorkRenderKey = null;
+    let lastWorkStreams = [];
 
     function activateView(panelId) {
       for (const tab of viewTabs) {
@@ -613,6 +741,7 @@
       if (panelId === 'subjectExpertPanel') subjectExpertVideoStage.appendChild(video);
       else videoHome.appendChild(video);
       if (panelId === 'analysePanel') drawFitPlot();
+      if (panelId === 'reportPanel') updateReportPageOverflow();
       layoutGanttPlayheads();
       updateGanttPlayheads(currentVideoTime());
     }
@@ -639,6 +768,687 @@
       fitStatus.textContent = message;
       fitStatus.classList.toggle('ok', level === 'ok');
     }
+
+    function updateReportPageOverflow() {
+      for (const page of reportPages.children) {
+        const content = page.querySelector('.report-page-content');
+        const limit = page.querySelector('.report-page-limit');
+        limit.hidden = content.getBoundingClientRect().bottom <= limit.getBoundingClientRect().top + 1;
+      }
+    }
+
+    const reportResizeObserver = new ResizeObserver(updateReportPageOverflow);
+
+    function refreshReportPageChoices(selectedIndex = 0) {
+      reportPageChoice.replaceChildren();
+      [...reportPages.children].forEach((page, index) => {
+        page.querySelector('.report-page-label').textContent = `Page ${index + 1}`;
+        reportPageChoice.add(new Option(`Page ${index + 1}`, String(index)));
+      });
+      reportPageChoice.value = String(Math.min(selectedIndex, reportPages.children.length - 1));
+      updateReportPageOverflow();
+    }
+
+    function createReportPage() {
+      const page = document.createElement('article');
+      page.className = 'report-page';
+      const label = document.createElement('p');
+      label.className = 'report-page-label';
+      const content = document.createElement('div');
+      content.className = 'report-page-content';
+      const limit = document.createElement('div');
+      limit.className = 'report-page-limit';
+      limit.textContent = 'Content beyond this line may spill onto another PDF page.';
+      limit.hidden = true;
+      page.append(label, content, limit);
+      return page;
+    }
+
+    function addReportPage() {
+      const page = createReportPage();
+      reportPages.appendChild(page);
+      reportResizeObserver.observe(page.querySelector('.report-page-content'));
+      refreshReportPageChoices(reportPages.children.length - 1);
+      return page;
+    }
+
+    function createReportBlock(content, label, parent = reportPages.children[Number(reportPageChoice.value)].querySelector('.report-page-content')) {
+      const block = document.createElement('section');
+      block.className = 'report-block';
+      const controls = document.createElement('div');
+      controls.className = 'report-block-controls';
+      for (const [action, text] of [['up', 'Move up'], ['down', 'Move down'], ['remove', 'Remove']]) {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.className = 'button';
+        button.dataset.action = action;
+        button.setAttribute('aria-label', `${text} ${label}`);
+        button.textContent = text;
+        controls.appendChild(button);
+      }
+      block.append(controls, content);
+      parent.appendChild(block);
+      return block;
+    }
+
+    function createReportEditable(kind, value = '') {
+      const element = document.createElement(kind === 'title' ? 'h1' : kind === 'heading' ? 'h2' : 'div');
+      element.className = kind === 'title' ? 'report-title' : kind === 'heading' ? 'report-heading' : 'report-text';
+      element.contentEditable = 'plaintext-only';
+      element.setAttribute('role', 'textbox');
+      element.setAttribute('aria-label', kind === 'text' ? 'Report text' : 'Report title');
+      element.setAttribute('aria-multiline', String(kind === 'text'));
+      element.dataset.placeholder = kind === 'text' ? 'Click here to write your notes...' : 'Click here to add a title...';
+      element.textContent = value;
+      return element;
+    }
+
+    function addReportEditable(kind, value = '') {
+      const element = createReportEditable(kind, value);
+      createReportBlock(element, kind === 'text' ? 'text section' : 'title');
+      element.focus();
+    }
+
+    function createReportImages(images) {
+      const wrapper = document.createElement('div');
+      wrapper.className = 'report-images';
+      wrapper.dataset.count = String(images.length);
+      images.forEach((saved, index) => {
+        const item = document.createElement('div');
+        const slot = document.createElement('label');
+        slot.className = 'report-image-slot';
+        const input = document.createElement('input');
+        input.className = 'knowledge-image-input report-image-input';
+        input.type = 'file';
+        input.accept = 'image/jpeg,image/png,image/gif,image/webp';
+        input.setAttribute('aria-label', `Upload or replace image ${index + 1}`);
+        const placeholder = document.createElement('span');
+        placeholder.textContent = 'Upload image';
+        const image = document.createElement('img');
+        image.alt = `Report image ${index + 1}`;
+        image.hidden = !saved.src;
+        if (saved.src) image.src = saved.src;
+        const caption = document.createElement('div');
+        caption.className = 'report-image-caption';
+        caption.contentEditable = 'plaintext-only';
+        caption.setAttribute('role', 'textbox');
+        caption.setAttribute('aria-label', `Caption for image ${index + 1}`);
+        caption.setAttribute('aria-multiline', 'true');
+        caption.textContent = saved.caption;
+        let request = 0;
+        input.addEventListener('change', async () => {
+          const file = input.files?.[0];
+          input.value = '';
+          if (!file) return;
+          const currentRequest = ++request;
+          input.dataset.loading = 'true';
+          try {
+            if (!['image/jpeg', 'image/png', 'image/gif', 'image/webp'].includes(file.type)) {
+              throw new Error('Choose a JPEG, PNG, GIF or WebP image.');
+            }
+            if (file.size > 10 * 1024 * 1024) throw new Error('Each image must be 10 MB or smaller.');
+            const data = await new Promise((resolve, reject) => {
+              const reader = new FileReader();
+              reader.onload = () => resolve(reader.result);
+              reader.onerror = () => reject(new Error('The image could not be read.'));
+              reader.readAsDataURL(file);
+            });
+            const preview = new Image();
+            preview.src = data;
+            await preview.decode();
+            if (currentRequest !== request || !input.isConnected) return;
+            image.src = data;
+            image.hidden = false;
+            reportStatus.textContent = `Image ${index + 1} added.`;
+          } catch (error) {
+            if (currentRequest === request && input.isConnected) reportStatus.textContent = `Could not add image: ${error.message}`;
+          } finally {
+            if (currentRequest === request) delete input.dataset.loading;
+          }
+        });
+        slot.append(input, placeholder, image);
+        item.append(slot, caption);
+        wrapper.appendChild(item);
+      });
+      return wrapper;
+    }
+
+    document.getElementById('addReportText').addEventListener('click', () => addReportEditable('text'));
+    document.getElementById('addReportHeading').addEventListener('click', () => addReportEditable('heading'));
+    document.getElementById('addReportImages').addEventListener('click', () => {
+      const count = Number(document.getElementById('reportImageCount').value);
+      const images = Array.from({ length: count }, () => ({ src: '', caption: '' }));
+      createReportBlock(createReportImages(images), 'image block');
+      reportStatus.textContent = 'Image block added. Click a slot to upload an image.';
+    });
+    document.getElementById('addReportPage').addEventListener('click', () => {
+      addReportPage();
+      reportStatus.textContent = 'Page added.';
+    });
+    document.getElementById('removeReportPage').addEventListener('click', () => {
+      const index = Number(reportPageChoice.value);
+      const page = reportPages.children[index];
+      if (reportPages.children.length === 1 || page.querySelector('.report-block')) {
+        reportStatus.textContent = 'Only an empty page can be removed, and the report must have at least one page.';
+        return;
+      }
+      reportResizeObserver.unobserve(page.querySelector('.report-page-content'));
+      page.remove();
+      refreshReportPageChoices(index);
+      reportStatus.textContent = 'Empty page removed.';
+    });
+    function createGraphSnapshot(source, title) {
+      const graph = source.cloneNode(true);
+      graph.removeAttribute('id');
+      graph.querySelectorAll('[id]').forEach((element) => element.removeAttribute('id'));
+      graph.querySelectorAll('.gantt-playhead, .gantt-collapse-button').forEach((element) => element.remove());
+      graph.querySelectorAll('.gantt-rider.is-collapsed').forEach((element) => element.classList.remove('is-collapsed'));
+      graph.querySelectorAll('.gantt-segment').forEach((segment) => {
+        const staticSegment = document.createElement('span');
+        staticSegment.className = segment.className;
+        staticSegment.style.cssText = segment.style.cssText;
+        staticSegment.setAttribute('role', 'img');
+        staticSegment.setAttribute('aria-label', segment.getAttribute('aria-label'));
+        staticSegment.append(...segment.childNodes);
+        segment.replaceWith(staticSegment);
+      });
+      graph.querySelectorAll('.knowledge-rider-strip').forEach((row) => {
+        const segments = [...row.querySelectorAll('.knowledge-strip-segment')];
+        if (!segments.length) return;
+        const details = document.createElement('p');
+        details.className = 'knowledge-rider-details';
+        details.textContent = segments.map((segment) => `${segment.dataset.category}: ${segment.dataset.percentage}% (${segment.dataset.minutes} min)`).join(' | ');
+        for (const segment of segments) {
+          segment.removeAttribute('tabindex');
+          segment.removeAttribute('aria-describedby');
+        }
+        row.after(details);
+      });
+      const wrapper = document.createElement('div');
+      wrapper.className = 'report-graph';
+      const heading = document.createElement('h3');
+      heading.textContent = title;
+      wrapper.appendChild(heading);
+      if (source === workByCategory || source === workBySection) {
+        const note = document.createElement('p');
+        note.textContent = 'Mechanical work, not calories. Power is assumed constant until the next FIT record, including long gaps. Missing power is excluded; compare power-covered time with tagged time.';
+        wrapper.appendChild(note);
+      }
+      if (source === subjectExpertBarGraph || source === subjectExpertGanttGraph) wrapper.appendChild(renderCategoryLegend());
+      if (source === subjectExpertGanttGraph) {
+        const detailGraph = document.createElement('div');
+        detailGraph.className = 'subject-expert-graphs';
+        detailGraph.appendChild(graph);
+        wrapper.appendChild(detailGraph);
+      } else wrapper.appendChild(graph);
+      return wrapper;
+    }
+
+    function addReportGraph(source, title) {
+      const empty = source.querySelector('.analysis-empty, .quick-stats-empty');
+      if (empty) {
+        reportStatus.textContent = empty.textContent;
+        return;
+      }
+      const wrapper = createGraphSnapshot(source, title);
+      createReportBlock(wrapper, title);
+      reportStatus.textContent = 'Added a snapshot to the report.';
+    }
+    document.getElementById('addReportGraph').addEventListener('click', () => {
+      addReportGraph(document.getElementById(reportGraphChoice.value), reportGraphChoice.selectedOptions[0].textContent);
+    });
+    document.getElementById('addAthleteGraph').addEventListener('click', () => {
+      addReportGraph(knowledgePositionGraph, 'Athlete tab: time in each category');
+    });
+
+    function canvasPng(canvas) {
+      return new Promise((resolve, reject) => {
+        canvas.toBlob((blob) => blob ? resolve(blob) : reject(new Error('Could not encode the image.')), 'image/png');
+      });
+    }
+
+    async function graphSnapshotPng(snapshot) {
+      const stage = document.createElement('div');
+      stage.style.cssText = 'position:fixed;left:-100000px;top:0;width:1100px;pointer-events:none;';
+      const content = document.createElement('div');
+      content.style.cssText = 'width:1100px;padding:24px;box-sizing:border-box;background:#fff;color:#172923;font-family:"Trebuchet MS","Aptos",sans-serif;';
+      content.appendChild(snapshot);
+      stage.appendChild(content);
+      document.body.appendChild(stage);
+      try {
+        const bounds = content.getBoundingClientRect();
+        const height = Math.ceil(bounds.height);
+        if (height < 1 || height > 16000) throw new Error('Graph is too tall to export as an image.');
+        const scale = height <= 4000 ? 2 : 1;
+        const canvas = document.createElement('canvas');
+        canvas.width = 1100 * scale;
+        canvas.height = height * scale;
+        const context = canvas.getContext('2d');
+        if (!context) throw new Error('Image rendering is unavailable.');
+        context.scale(scale, scale);
+        context.fillStyle = '#fff';
+        context.fillRect(0, 0, 1100, height);
+
+        function paintText(node, style) {
+          const text = node.nodeValue;
+          if (!text.trim()) return;
+          context.fillStyle = style.color;
+          context.font = `${style.fontStyle} ${style.fontWeight} ${style.fontSize} ${style.fontFamily}`;
+          context.textBaseline = 'alphabetic';
+          const metrics = context.measureText('Mg');
+          const fontSize = Number.parseFloat(style.fontSize);
+          const ascent = metrics.fontBoundingBoxAscent || fontSize * 0.8;
+          const descent = metrics.fontBoundingBoxDescent || fontSize * 0.2;
+          const range = document.createRange();
+
+          function paintRange(start, end) {
+            range.setStart(node, start);
+            range.setEnd(node, end);
+            const rects = [...range.getClientRects()].filter((rect) => rect.width > 0 && rect.height > 0);
+            if (rects.length > 1 && [...text.slice(start, end)].length > 1) {
+              let offset = start;
+              for (const character of text.slice(start, end)) {
+                paintRange(offset, offset + character.length);
+                offset += character.length;
+              }
+            } else if (rects.length) {
+              const rect = rects[0];
+              const baseline = rect.top - bounds.top + (rect.height - ascent - descent) / 2 + ascent;
+              context.fillText(text.slice(start, end), rect.left - bounds.left, baseline, rect.width);
+            }
+          }
+
+          for (const match of text.matchAll(/\S+/gu)) paintRange(match.index, match.index + match[0].length);
+          range.detach();
+        }
+
+        function paintElement(element) {
+          const style = getComputedStyle(element);
+          if (style.display === 'none' || style.visibility === 'hidden') return;
+          const rect = element.getBoundingClientRect();
+          const x = rect.left - bounds.left;
+          const y = rect.top - bounds.top;
+          context.save();
+          if (style.backgroundColor !== 'rgba(0, 0, 0, 0)') {
+            context.fillStyle = style.backgroundColor;
+            context.fillRect(x, y, rect.width, rect.height);
+          }
+          if (style.backgroundImage !== 'none') {
+            if (!element.matches('.front-hatch-key, .bar-front-hatch, .gantt-front-hatch')) {
+              throw new Error('Graph contains an unsupported background.');
+            }
+            context.save();
+            context.beginPath();
+            context.rect(x, y, rect.width, rect.height);
+            context.clip();
+            if (element.classList.contains('front-hatch-key')) {
+              context.fillStyle = '#fff';
+              context.fillRect(x, y, rect.width, rect.height);
+            }
+            context.strokeStyle = element.classList.contains('front-hatch-key') ? '#26352f' : 'rgba(17, 24, 20, .8)';
+            context.lineWidth = 2;
+            for (let offset = -rect.height; offset < rect.width + rect.height; offset += 7) {
+              context.beginPath();
+              context.moveTo(x + offset, y + rect.height);
+              context.lineTo(x + offset + rect.height, y);
+              context.stroke();
+            }
+            context.restore();
+          }
+          for (const side of ['Top', 'Right', 'Bottom', 'Left']) {
+            const width = Number.parseFloat(style[`border${side}Width`]);
+            if (!width || style[`border${side}Style`] === 'none') continue;
+            context.fillStyle = style[`border${side}Color`];
+            if (side === 'Top') context.fillRect(x, y, rect.width, width);
+            else if (side === 'Bottom') context.fillRect(x, y + rect.height - width, rect.width, width);
+            else if (side === 'Left') context.fillRect(x, y, width, rect.height);
+            else context.fillRect(x + rect.width - width, y, width, rect.height);
+          }
+          if (style.overflowX === 'hidden' || style.overflowY === 'hidden') {
+            context.beginPath();
+            context.rect(x, y, rect.width, rect.height);
+            context.clip();
+          }
+          if (element.classList.contains('gantt-lane')) {
+            context.fillStyle = '#d2d8d5';
+            context.fillRect(x + rect.width / 2, y, 1, rect.height);
+          }
+          for (const child of element.childNodes) {
+            if (child.nodeType === Node.ELEMENT_NODE) paintElement(child);
+            else if (child.nodeType === Node.TEXT_NODE) paintText(child, style);
+          }
+          context.restore();
+        }
+
+        paintElement(content);
+        return await canvasPng(canvas);
+      } finally {
+        stage.remove();
+      }
+    }
+
+    function fitPlotSnapshot() {
+      const panel = document.getElementById('analysePanel');
+      const wasHidden = panel.hidden;
+      const previousDrawingData = fitDrawingData;
+      const currentValues = document.getElementById('fitCurrentValues');
+      const previousValues = currentValues.textContent;
+      try {
+        panel.hidden = false;
+        drawFitPlot();
+        if (fitPlot.width < 2 || fitPlot.height < 2) throw new Error('FIT plot is not available.');
+        const width = 1100;
+        const plotWidth = width - 48;
+        const plotHeight = Math.round(plotWidth * fitPlot.height / fitPlot.width);
+        const canvas = document.createElement('canvas');
+        canvas.width = width;
+        canvas.height = 60 + plotHeight + fitStreams.length * 22 + 24;
+        const context = canvas.getContext('2d');
+        if (!context) throw new Error('Image rendering is unavailable.');
+        context.fillStyle = '#fff';
+        context.fillRect(0, 0, canvas.width, canvas.height);
+        context.fillStyle = '#172923';
+        context.font = 'bold 20px Trebuchet MS, sans-serif';
+        context.fillText(`FIT plot: ${metricSelect.selectedOptions[0].textContent}`, 24, 32);
+        context.drawImage(fitPlot, 24, 48, plotWidth, plotHeight);
+        context.font = '14px Trebuchet MS, sans-serif';
+        fitStreams.forEach((stream, index) => {
+          const y = 48 + plotHeight + 20 + index * 22;
+          context.fillStyle = riderPalette[index % riderPalette.length];
+          context.fillRect(24, y - 10, 10, 10);
+          context.fillStyle = '#172923';
+          context.fillText(stream.fileName, 42, y);
+        });
+        return canvas;
+      } finally {
+        panel.hidden = wasHidden;
+        if (wasHidden) {
+          fitDrawingData = previousDrawingData;
+          currentValues.textContent = previousValues;
+        }
+      }
+    }
+
+    function graphZip(files) {
+      const encoder = new TextEncoder();
+      const parts = [];
+      const central = [];
+      let offset = 0;
+      let centralSize = 0;
+      for (const { name, bytes } of files) {
+        const filename = encoder.encode(name);
+        let crc = 0xffffffff;
+        for (const byte of bytes) {
+          crc ^= byte;
+          for (let bit = 0; bit < 8; bit += 1) crc = (crc >>> 1) ^ (0xedb88320 & -(crc & 1));
+        }
+        crc = (crc ^ 0xffffffff) >>> 0;
+        const local = new Uint8Array(30 + filename.length);
+        const localView = new DataView(local.buffer);
+        localView.setUint32(0, 0x04034b50, true);
+        localView.setUint16(4, 20, true);
+        localView.setUint16(6, 0x0800, true);
+        localView.setUint16(12, 0x0021, true);
+        localView.setUint32(14, crc, true);
+        localView.setUint32(18, bytes.length, true);
+        localView.setUint32(22, bytes.length, true);
+        localView.setUint16(26, filename.length, true);
+        local.set(filename, 30);
+        const entry = new Uint8Array(46 + filename.length);
+        const entryView = new DataView(entry.buffer);
+        entryView.setUint32(0, 0x02014b50, true);
+        entryView.setUint16(4, 20, true);
+        entryView.setUint16(6, 20, true);
+        entryView.setUint16(8, 0x0800, true);
+        entryView.setUint16(14, 0x0021, true);
+        entryView.setUint32(16, crc, true);
+        entryView.setUint32(20, bytes.length, true);
+        entryView.setUint32(24, bytes.length, true);
+        entryView.setUint16(28, filename.length, true);
+        entryView.setUint32(42, offset, true);
+        entry.set(filename, 46);
+        parts.push(local, bytes);
+        central.push(entry);
+        offset += local.length + bytes.length;
+        centralSize += entry.length;
+      }
+      if (files.length > 65535 || offset + centralSize > 0xffffffff) throw new Error('Too many graphs to export.');
+      const end = new Uint8Array(22);
+      const endView = new DataView(end.buffer);
+      endView.setUint32(0, 0x06054b50, true);
+      endView.setUint16(8, files.length, true);
+      endView.setUint16(10, files.length, true);
+      endView.setUint32(12, centralSize, true);
+      endView.setUint32(16, offset, true);
+      return new Blob([...parts, ...central, end], { type: 'application/zip' });
+    }
+
+    document.getElementById('saveGraphsBtn').addEventListener('click', async (event) => {
+      const button = event.currentTarget;
+      const status = document.getElementById('saveGraphsStatus');
+      button.disabled = true;
+      status.textContent = 'Preparing graph images...';
+      try {
+        const sources = [
+          ['detail-rider-categories', 'Detail: time by category (per rider)', positionBarGraph],
+          ['analyse-timeline', 'Analyse: position throughout the race', positionGanttGraph],
+          ['detail-categories', 'Detail: time by category', subjectExpertBarGraph],
+          ['detail-timeline', 'Detail: position throughout the race', subjectExpertGanttGraph],
+          ['athlete-categories', 'Athlete: time in each category', knowledgePositionGraph]
+        ];
+        const unavailable = sources.filter(([, , source]) => source.querySelector('.analysis-empty')).map(([, title]) => title);
+        const snapshots = sources.filter(([, , source]) => !source.querySelector('.analysis-empty'))
+          .map(([name, title, source]) => ({ name, snapshot: createGraphSnapshot(source, title) }));
+        document.querySelectorAll('#reportPages .report-graph').forEach((graph, index) => {
+          snapshots.push({ name: `report-graph-${index + 1}`, snapshot: graph.cloneNode(true) });
+        });
+        const fitCanvas = fitStreams.length && metricSelect.value ? fitPlotSnapshot() : null;
+        if (!snapshots.length && !fitCanvas) throw new Error('No graphs are available. Add position tags or load a FIT file and select a metric.');
+        const files = [];
+        for (const { name, snapshot } of snapshots) {
+          try {
+            const blob = await graphSnapshotPng(snapshot);
+            files.push({ name: `${name}.png`, bytes: new Uint8Array(await blob.arrayBuffer()) });
+          } catch (error) {
+            throw new Error(`${name}: ${error.message}`);
+          }
+        }
+        if (fitCanvas) {
+          const blob = await canvasPng(fitCanvas);
+          files.push({ name: 'fit-plot.png', bytes: new Uint8Array(await blob.arrayBuffer()) });
+        }
+        const zip = graphZip(files);
+        const url = URL.createObjectURL(zip);
+        const link = document.createElement('a');
+        const race = raceNameDisplay.textContent.normalize('NFKD').replace(/[^a-zA-Z0-9._-]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 60) || 'race-position';
+        link.href = url;
+        link.download = `${race}-graphs.zip`;
+        link.click();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+        status.textContent = `Prepared ${files.length} graph images.${unavailable.length ? ` Unavailable: ${unavailable.join(', ')}.` : ''}${!fitCanvas ? ' FIT plot not included (load a FIT file and select a metric).' : ''}`;
+      } catch (error) {
+        status.textContent = `Could not save graphs: ${error.message}`;
+      } finally {
+        button.disabled = false;
+      }
+    });
+
+    reportPages.addEventListener('click', (event) => {
+      const button = event.target.closest('button[data-action]');
+      if (!button || !reportPages.contains(button)) return;
+      const block = button.closest('.report-block');
+      const page = block.closest('.report-page');
+      const content = block.parentElement;
+      if (button.dataset.action === 'remove') {
+        block.remove();
+        reportStatus.textContent = 'Report section removed.';
+      } else if (button.dataset.action === 'up' && block.previousElementSibling) {
+        content.insertBefore(block, block.previousElementSibling);
+        button.focus();
+      } else if (button.dataset.action === 'down' && block.nextElementSibling) {
+        content.insertBefore(block.nextElementSibling, block);
+        button.focus();
+      } else {
+        const otherPage = button.dataset.action === 'up' ? page.previousElementSibling : page.nextElementSibling;
+        if (!otherPage) return;
+        const otherContent = otherPage.querySelector('.report-page-content');
+        if (button.dataset.action === 'up') otherContent.appendChild(block);
+        else otherContent.prepend(block);
+        reportPageChoice.value = String([...reportPages.children].indexOf(otherPage));
+        button.focus();
+      }
+      updateReportPageOverflow();
+    });
+
+    const reportGraphTags = new Set(['div', 'section', 'span', 'h3', 'h4', 'p', 'i', 'table', 'thead', 'tbody', 'tr', 'th', 'td']);
+    const reportGraphAttributes = ['role', 'aria-label', 'aria-hidden', 'scope'];
+    const reportGraphStyles = ['background-color', 'width', 'left', 'flex-basis'];
+
+    function serializeReportGraph(node) {
+      if (node.nodeType === Node.TEXT_NODE) return node.nodeValue;
+      const tag = node.localName;
+      if (!reportGraphTags.has(tag)) throw new Error(`Unsupported graph element: ${tag}`);
+      const attributes = {};
+      if (node.className) attributes.class = node.className;
+      for (const name of reportGraphAttributes) {
+        if (node.hasAttribute(name)) attributes[name] = node.getAttribute(name);
+      }
+      const style = {};
+      for (const name of reportGraphStyles) {
+        const value = node.style.getPropertyValue(name);
+        if (value) style[name] = value;
+      }
+      return { tag, attributes, style, children: [...node.childNodes].map(serializeReportGraph) };
+    }
+
+    function restoreReportGraph(data, state, depth = 0) {
+      if (++state.nodes > 50000 || depth > 60) throw new Error('The saved graph is too complex.');
+      if (typeof data === 'string') return document.createTextNode(data);
+      if (!data || typeof data !== 'object' || !reportGraphTags.has(data.tag)
+        || !data.attributes || typeof data.attributes !== 'object' || Array.isArray(data.attributes)
+        || !data.style || typeof data.style !== 'object' || Array.isArray(data.style)
+        || !Array.isArray(data.children)) throw new Error('Invalid saved graph.');
+      const element = document.createElement(data.tag);
+      for (const [name, value] of Object.entries(data.attributes)) {
+        if (typeof value !== 'string' || (name !== 'class' && !reportGraphAttributes.includes(name))
+          || (name === 'class' && !/^[a-zA-Z0-9_ -]*$/.test(value))) throw new Error('Invalid graph attribute.');
+        element.setAttribute(name, value);
+      }
+      for (const [name, value] of Object.entries(data.style)) {
+        const validValue = typeof value === 'string' && (name === 'background-color'
+          ? /^[a-z0-9#(),.%\s-]+$/i.test(value) && CSS.supports('color', value)
+          : /^-?\d+(?:\.\d+)?%$/.test(value));
+        if (!reportGraphStyles.includes(name) || !validValue) throw new Error('Invalid graph style.');
+        element.style.setProperty(name, value);
+      }
+      for (const child of data.children) element.appendChild(restoreReportGraph(child, state, depth + 1));
+      return element;
+    }
+
+    document.getElementById('saveReport').addEventListener('click', () => {
+      try {
+        if (reportPages.querySelector('.report-image-input[data-loading]')) throw new Error('Wait for images to finish loading.');
+        const pages = [...reportPages.children].map((page) => [...page.querySelector('.report-page-content').children].map((block) => {
+          const content = block.lastElementChild;
+          if (content.classList.contains('report-graph')) return { kind: 'graph', graph: serializeReportGraph(content) };
+          if (content.classList.contains('report-images')) {
+            const images = [...content.children].map((item) => ({
+              src: item.querySelector('img').getAttribute('src') || '',
+              caption: item.querySelector('.report-image-caption').innerText
+            }));
+            return { kind: 'images', images };
+          }
+          const kind = content.classList.contains('report-title') ? 'title' : content.classList.contains('report-heading') ? 'heading' : 'text';
+          return { kind, text: content.innerText };
+        }));
+        if (pages.length > 200 || pages.some((page) => page.length > 1000)) throw new Error('The report has too many pages or sections to reopen.');
+        const state = { nodes: 0 };
+        for (const page of pages) {
+          for (const item of page) {
+            if (item.kind === 'graph') restoreReportGraph(item.graph, state);
+          }
+        }
+        const blob = new Blob([JSON.stringify({ format: 'race-position-report', version: 1, pages }, null, 2)], { type: 'application/json' });
+        if (blob.size > 50 * 1024 * 1024) throw new Error('The report is larger than 50 MB and cannot be reopened. Use smaller images.');
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement('a');
+        link.href = url;
+        link.download = 'race-position-report.json';
+        link.click();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+        reportStatus.textContent = 'Editable report downloaded. Keep this file to continue editing later.';
+      } catch (error) {
+        reportStatus.textContent = `Could not save report: ${error.message}`;
+      }
+    });
+
+    document.getElementById('loadReport').addEventListener('click', () => reportFileInput.click());
+    reportFileInput.addEventListener('change', async () => {
+      const file = reportFileInput.files?.[0];
+      if (!file) return;
+      try {
+        if (file.size > 50 * 1024 * 1024) throw new Error('The report file is larger than 50 MB.');
+        const data = JSON.parse(await file.text());
+        if (!data || data.format !== 'race-position-report' || data.version !== 1 || !Array.isArray(data.pages)
+          || !data.pages.length || data.pages.length > 200) throw new Error('Choose a valid editable race position report file.');
+        const state = { nodes: 0 };
+        const imageDecodes = [];
+        const pages = data.pages.map((items) => {
+          if (!Array.isArray(items) || items.length > 1000) throw new Error('Invalid report page.');
+          const page = createReportPage();
+          const parent = page.querySelector('.report-page-content');
+          for (const item of items) {
+            if (!item || typeof item !== 'object') throw new Error('Invalid report section.');
+            if (item.kind === 'graph') {
+              const graph = restoreReportGraph(item.graph, state);
+              if (!(graph instanceof HTMLElement) || !graph.classList.contains('report-graph')) throw new Error('Invalid report graph.');
+              createReportBlock(graph, 'graph', parent);
+            } else if (item.kind === 'images') {
+              if (!Array.isArray(item.images) || item.images.length < 1 || item.images.length > 3
+                || item.images.some((image) => !image || typeof image.caption !== 'string' || typeof image.src !== 'string'
+                  || image.src.length > 14 * 1024 * 1024
+                  || (image.src && !/^data:image\/(?:jpeg|png|gif|webp);base64,[a-zA-Z0-9+/]*={0,2}$/.test(image.src)))) {
+                throw new Error('Invalid report image.');
+              }
+              const images = createReportImages(item.images);
+              for (const image of images.querySelectorAll('img[src]')) {
+                imageDecodes.push(image.decode().then(() => true, () => false));
+              }
+              createReportBlock(images, 'image block', parent);
+            } else if (['title', 'heading', 'text'].includes(item.kind) && typeof item.text === 'string') {
+              createReportBlock(createReportEditable(item.kind, item.text), item.kind === 'text' ? 'text section' : 'title', parent);
+            } else throw new Error('Invalid report section.');
+          }
+          return page;
+        });
+        if ((await Promise.all(imageDecodes)).some((decoded) => !decoded)) throw new Error('A saved report image could not be decoded.');
+        if (reportPages.querySelector('.report-image-input[data-loading]')) throw new Error('Wait for current images to finish loading.');
+        if (!window.confirm('Replace the current report? Save it first if you want to keep your changes.')) return;
+        reportResizeObserver.disconnect();
+        reportPages.replaceChildren(...pages);
+        for (const page of pages) reportResizeObserver.observe(page.querySelector('.report-page-content'));
+        refreshReportPageChoices();
+        reportStatus.textContent = 'Editable report opened.';
+      } catch (error) {
+        reportStatus.textContent = `Could not open report: ${error.message}`;
+      } finally {
+        reportFileInput.value = '';
+      }
+    });
+
+    document.getElementById('printReport').addEventListener('click', () => {
+      if (reportPages.querySelector('.report-image-input[data-loading]')) {
+        reportStatus.textContent = 'Wait for images to finish loading before downloading the PDF.';
+        return;
+      }
+      document.body.classList.add('report-printing');
+      window.print();
+    });
+    window.addEventListener('afterprint', () => document.body.classList.remove('report-printing'));
+    addReportPage();
+    addReportEditable('title', 'Race position report');
+    addReportEditable('text');
+
     function formatVideoTime(seconds) {
       const safe = Number.isFinite(seconds) ? Math.max(0, seconds) : 0;
       const minutes = Math.floor(safe / 60);
@@ -1945,6 +2755,7 @@
     });
 
     function toNumber(value) {
+      if (value == null) return null;
       if (typeof value === 'string' && value.trim() === '') return null;
       const number = Number(value);
       return Number.isFinite(number) ? number : null;
@@ -2043,8 +2854,9 @@
       const metrics = commonMetricColumns();
       metricSelect.replaceChildren(new Option('Select metric', ''));
       for (const metric of metrics) metricSelect.add(new Option(metric, metric));
+      if (metrics.includes('power')) metricSelect.add(new Option('Avg power in category', averagePowerMetric));
       metricSelect.disabled = metrics.length === 0;
-      if (metrics.includes(previous)) metricSelect.value = previous;
+      if ([...metricSelect.options].some((option) => option.value === previous)) metricSelect.value = previous;
       if (!metricSelect.value && metrics.includes('power')) metricSelect.value = 'power';
       renderFitFiles();
       updateFitStats();
@@ -2177,6 +2989,7 @@
       const previousMetric = metricSelect.value;
       fitStreams.length = 0;
       metricSelect.disabled = true;
+      renderMechanicalWork();
       setFitStatus('Loading FIT parser and reading file(s)...');
       const failures = [];
       const savedSyncs = readSavedFitSyncs();
@@ -2345,7 +3158,213 @@
       renderFitFiles();
     }
 
+    function getFitWorkData(stream) {
+      let data = fitWorkCache.get(stream);
+      if (data && data.rows === stream.rows && data.baseTime === stream.baseTime) return data;
+      const records = stream.rows.filter((row) => Number.isFinite(row.Time))
+        .map((row) => ({ time: row.Time - stream.baseTime, power: row.power }))
+        .sort((a, b) => a.time - b.time);
+      const joules = [0];
+      const covered = [0];
+      for (let index = 0; index < records.length - 1; index += 1) {
+        const duration = records[index + 1].time - records[index].time;
+        const hasPower = Number.isFinite(records[index].power);
+        joules.push(joules[index] + (hasPower ? records[index].power * duration : 0));
+        covered.push(covered[index] + (hasPower ? duration : 0));
+      }
+      data = { rows: stream.rows, baseTime: stream.baseTime, records, joules, covered };
+      fitWorkCache.set(stream, data);
+      return data;
+    }
+
+    function getFitWorkForSection(stream, data, tag) {
+      const { records, joules, covered } = data;
+      if (records.length < 2) return { joules: 0, covered: 0 };
+      const sectionEnd = Number.isFinite(tag.positionEndSeconds) ? tag.positionEndSeconds : Infinity;
+      const start = Math.max(tag.positionStartSeconds - stream.offset, records[0].time);
+      const end = Math.min(sectionEnd - stream.offset, records[records.length - 1].time);
+      if (end <= start) return { joules: 0, covered: 0 };
+
+      function integralAt(time) {
+        let low = 0;
+        let high = records.length;
+        while (low < high) {
+          const middle = Math.floor((low + high) / 2);
+          if (records[middle].time <= time) low = middle + 1;
+          else high = middle;
+        }
+        const index = Math.max(0, low - 1);
+        const duration = index < records.length - 1 && Number.isFinite(records[index].power)
+          ? time - records[index].time : 0;
+        return {
+          joules: joules[index] + (duration ? records[index].power * duration : 0),
+          covered: covered[index] + duration
+        };
+      }
+
+      const before = integralAt(start);
+      const after = integralAt(end);
+      return { joules: after.joules - before.joules, covered: after.covered - before.covered };
+    }
+
+    function renderMechanicalWork() {
+      const sortedTags = getSortedTagsWithDurations();
+      const key = JSON.stringify({
+        tags: sortedTags.map((tag) => [tag.riderId, tag.positionStartSeconds, tag.positionEndSeconds, getTagLabel(tag)]),
+        streams: fitStreams.map((stream) => [stream.fileName, stream.riderId, stream.offset]),
+        riders: riders.map((rider) => [rider.id, rider.name])
+      });
+      if (key === lastWorkRenderKey && fitStreams.length === lastWorkStreams.length
+        && fitStreams.every((stream, index) => stream === lastWorkStreams[index])) return;
+      workByCategory.replaceChildren();
+      workBySection.replaceChildren();
+      const powerStreams = fitStreams.filter((stream) => stream.rows.some((row) => Number.isFinite(row.power)));
+      if (!powerStreams.length) {
+        for (const container of [workByCategory, workBySection]) {
+          const message = document.createElement('p');
+          message.className = 'analysis-empty';
+          message.textContent = 'Load a FIT file with power data and select its rider.';
+          container.appendChild(message);
+        }
+        lastWorkRenderKey = key;
+        lastWorkStreams = [...fitStreams];
+        return;
+      }
+
+      for (const stream of powerStreams) {
+        const tagsForRider = sortedTags.filter((tag) => tag.riderId === stream.riderId);
+        if (!tagsForRider.length) {
+          for (const container of [workByCategory, workBySection]) {
+            const message = document.createElement('p');
+            message.className = 'analysis-empty';
+            message.textContent = `${stream.fileName}: add position tags for the selected FIT rider.`;
+            container.appendChild(message);
+          }
+          continue;
+        }
+        const data = getFitWorkData(stream);
+        const sections = tagsForRider.map((tag) => ({
+          tag,
+          category: getTagLabel(tag),
+          duration: tag.durationSeconds,
+          ...getFitWorkForSection(stream, data, tag)
+        }));
+        const categories = new Map();
+        for (const section of sections) {
+          if (!categories.has(section.category)) categories.set(section.category, {
+            category: section.category, duration: 0, joules: 0, covered: 0
+          });
+          const total = categories.get(section.category);
+          total.duration = total.duration === null || section.duration === null ? null : total.duration + section.duration;
+          total.joules += section.joules;
+          total.covered += section.covered;
+        }
+        const rider = riders.find((item) => item.id === stream.riderId);
+        const title = `${rider?.name || 'FIT rider'} — ${stream.fileName}`;
+
+        function appendTable(container, rows, sectionTable) {
+          const group = document.createElement('section');
+          const heading = document.createElement('h4');
+          heading.textContent = title;
+          const wrap = document.createElement('div');
+          wrap.className = 'table-wrap';
+          const table = document.createElement('table');
+          const head = document.createElement('thead');
+          const headingRow = document.createElement('tr');
+          const labels = sectionTable
+            ? ['Start', 'End', 'Category', 'Tagged time', 'Power-covered time', 'Time-weighted power (W)', 'Work (kJ)']
+            : ['Category', 'Tagged time', 'Power-covered time', 'Time-weighted power (W)', 'Work (kJ)'];
+          for (const label of labels) {
+            const cell = document.createElement('th');
+            cell.scope = 'col';
+            cell.textContent = label;
+            headingRow.appendChild(cell);
+          }
+          head.appendChild(headingRow);
+          const body = document.createElement('tbody');
+          for (const item of rows) {
+            const row = document.createElement('tr');
+            const values = [
+              item.category,
+              item.duration === null ? '—' : formatVideoTime(item.duration),
+              formatVideoTime(item.covered),
+              item.covered > 0 ? (item.joules / item.covered).toFixed(1) : '—',
+              item.covered > 0 ? (item.joules / 1000).toFixed(2) : '—'
+            ];
+            if (sectionTable) values.unshift(
+              formatVideoTime(item.tag.positionStartSeconds),
+              Number.isFinite(item.tag.positionEndSeconds) ? formatVideoTime(item.tag.positionEndSeconds) : '—'
+            );
+            for (const value of values) {
+              const cell = document.createElement('td');
+              cell.textContent = value;
+              row.appendChild(cell);
+            }
+            body.appendChild(row);
+          }
+          table.append(head, body);
+          wrap.appendChild(table);
+          group.append(heading, wrap);
+          container.appendChild(group);
+        }
+
+        appendTable(workByCategory, [...categories.values()], false);
+        appendTable(workBySection, sections, true);
+      }
+      lastWorkRenderKey = key;
+      lastWorkStreams = [...fitStreams];
+    }
+
+    function getFitAveragePowerSections(stream, sortedTags) {
+      let data = fitPowerCache.get(stream);
+      if (!data || data.rows !== stream.rows || data.baseTime !== stream.baseTime) {
+        const points = [];
+        let recordingStart = Infinity;
+        let recordingEnd = -Infinity;
+        for (const row of stream.rows) {
+          if (!Number.isFinite(row.Time)) continue;
+          const time = row.Time - stream.baseTime;
+          recordingStart = Math.min(recordingStart, time);
+          recordingEnd = Math.max(recordingEnd, time);
+          if (Number.isFinite(row.power)) points.push({ time, value: row.power });
+        }
+        points.sort((a, b) => a.time - b.time);
+        const sums = [0];
+        for (const point of points) sums.push(sums[sums.length - 1] + point.value);
+        data = { rows: stream.rows, baseTime: stream.baseTime, points, sums, recordingStart, recordingEnd };
+        fitPowerCache.set(stream, data);
+      }
+      const { points, sums } = data;
+      if (!points.length) return [];
+      const recordingStart = data.recordingStart + stream.offset;
+      const recordingEnd = data.recordingEnd + stream.offset;
+      function lowerBound(time) {
+        let low = 0;
+        let high = points.length;
+        while (low < high) {
+          const middle = Math.floor((low + high) / 2);
+          if (points[middle].time < time) low = middle + 1;
+          else high = middle;
+        }
+        return low;
+      }
+      const sections = [];
+      for (const tag of sortedTags) {
+        if (tag.riderId !== stream.riderId || !Number.isFinite(tag.positionStartSeconds)) continue;
+        const tagEnd = Number.isFinite(tag.positionEndSeconds) ? tag.positionEndSeconds : Infinity;
+        const start = Math.max(tag.positionStartSeconds, recordingStart);
+        const end = Math.min(tagEnd, recordingEnd);
+        if (end <= start) continue;
+        const first = lowerBound(tag.positionStartSeconds - stream.offset);
+        const last = lowerBound(tagEnd - stream.offset);
+        if (last === first) continue;
+        sections.push({ start, end, value: (sums[last] - sums[first]) / (last - first), category: getTagLabel(tag) });
+      }
+      return sections;
+    }
+
     function drawFitPlot() {
+      renderMechanicalWork();
       const bounds = fitPlot.getBoundingClientRect();
       fitDrawingData = null;
       if (bounds.width < 2) return;
@@ -2367,11 +3386,16 @@
       const plotWidth = Math.max(1, width - left - right);
       const plotHeight = Math.max(1, height - top - bottom);
       const metric = metricSelect.value;
+      const showAveragePower = metric === averagePowerMetric;
       const playhead = currentVideoTime();
       const pointsByStream = fitStreams.map((stream) => stream.rows
-        .map((row) => ({ time: row.Time - stream.baseTime + stream.offset, value: row[metric] }))
+        .map((row) => ({ time: row.Time - stream.baseTime + stream.offset, value: row[showAveragePower ? 'power' : metric] }))
         .filter((point) => Number.isFinite(point.value)));
-      const allValues = pointsByStream.flatMap((points) => points.map((point) => point.value));
+      const sortedTags = showAveragePower ? getSortedTagsWithDurations() : null;
+      const averagesByStream = showAveragePower ? fitStreams.map((stream) => getFitAveragePowerSections(stream, sortedTags)) : [];
+      const allValues = showAveragePower
+        ? averagesByStream.flatMap((sections) => sections.map((section) => section.value))
+        : pointsByStream.flatMap((points) => points.map((point) => point.value));
       const allTimes = pointsByStream.flatMap((points) => points.map((point) => point.time));
       const minDisplayTime = allTimes.length ? Math.min(...allTimes) : 0;
       const maxDisplayTime = allTimes.length ? Math.max(...allTimes) : 1;
@@ -2437,17 +3461,46 @@
         return;
       }
 
-      pointsByStream.forEach((points, streamIndex) => {
-        if (!points.length) return;
+      if (showAveragePower) {
+        fitContext.save();
         fitContext.beginPath();
-        fitContext.strokeStyle = riderPalette[streamIndex % riderPalette.length];
-        fitContext.lineWidth = 1.8;
-        points.forEach((point, index) => {
-          if (index === 0) fitContext.moveTo(x(point.time), y(point.value));
-          else fitContext.lineTo(x(point.time), y(point.value));
+        fitContext.rect(left, top, plotWidth, plotHeight);
+        fitContext.clip();
+        averagesByStream.forEach((sections, streamIndex) => {
+          fitContext.beginPath();
+          fitContext.strokeStyle = riderPalette[streamIndex % riderPalette.length];
+          fitContext.lineWidth = 1.8;
+          let previous = null;
+          for (const section of sections) {
+            if (previous && previous.end === section.start) {
+              fitContext.moveTo(x(section.start), y(previous.value));
+              fitContext.lineTo(x(section.start), y(section.value));
+            }
+            fitContext.moveTo(x(section.start), y(section.value));
+            fitContext.lineTo(x(section.end), y(section.value));
+            previous = section;
+          }
+          fitContext.stroke();
         });
-        fitContext.stroke();
-      });
+        fitContext.restore();
+        if (!averagesByStream.some((sections) => sections.length)) {
+          fitContext.fillStyle = '#64748b';
+          fitContext.font = '14px Trebuchet MS, sans-serif';
+          fitContext.fillText('No power samples in tagged sections for the selected FIT rider.', left + 10, top + 20);
+        }
+      } else {
+        pointsByStream.forEach((points, streamIndex) => {
+          if (!points.length) return;
+          fitContext.beginPath();
+          fitContext.strokeStyle = riderPalette[streamIndex % riderPalette.length];
+          fitContext.lineWidth = 1.8;
+          points.forEach((point, index) => {
+            if (index === 0) fitContext.moveTo(x(point.time), y(point.value));
+            else fitContext.lineTo(x(point.time), y(point.value));
+          });
+          fitContext.stroke();
+        });
+      }
 
       fitContext.strokeStyle = '#111827';
       fitContext.lineWidth = 1;
@@ -2469,7 +3522,11 @@
       fitContext.moveTo(playheadX, top);
       fitContext.lineTo(playheadX, top + plotHeight);
       fitContext.stroke();
-      const currentValues = fitStreams.map((stream) => {
+      const currentValues = fitStreams.map((stream, streamIndex) => {
+        if (showAveragePower) {
+          const section = averagesByStream[streamIndex].find((item) => playhead >= item.start && playhead < item.end);
+          return `${stream.fileName}: ${section ? `${section.value.toFixed(1)} W (${section.category})` : '-'}`;
+        }
         let closest = null;
         let closestDistance = Infinity;
         for (const row of stream.rows) {
@@ -2520,6 +3577,7 @@
     window.addEventListener('keydown', (event) => {
       if (event.code !== 'Space' && event.key !== ' ') return;
       if (event.ctrlKey || event.altKey || event.metaKey || event.shiftKey) return;
+      if (!document.getElementById('reportPanel').hidden) return;
       const target = event.target;
       const typing = target instanceof HTMLElement && (target.isContentEditable || ['INPUT', 'TEXTAREA', 'SELECT'].includes(target.tagName));
       if (typing) return;
@@ -2535,6 +3593,7 @@
 
     document.addEventListener('keydown', (event) => {
       if (event.repeat || event.altKey || event.metaKey) return;
+      if (!document.getElementById('reportPanel').hidden) return;
       const target = event.target;
       const typing = target instanceof HTMLElement && (target.isContentEditable || ['INPUT', 'TEXTAREA', 'SELECT'].includes(target.tagName));
       if (typing) return;
